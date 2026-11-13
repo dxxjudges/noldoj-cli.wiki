@@ -58,17 +58,17 @@ noldoj site show
 
 ## 凭据存储
 
-令牌不落盘明文：`credentials.json` 是加密信封，使用 AES-128-CTR + HMAC-SHA256。
+令牌不落盘明文：`credentials.json` 是加密信封，使用 AES-256-CTR + HMAC-SHA256。
 
 | 内容 | 位置 |
 | --- | --- |
 | 站点地址、默认站点 | `<配置目录>/config.json` |
 | 加密后的私人令牌 | `<配置目录>/credentials.json` |
-| 主密钥（128 位） | 系统凭据库；不可用时回退为 `<配置目录>/master.key`（0600） |
+| 主密钥（256 位） | 系统凭据库；不可用时回退为 `<配置目录>/master.key`（0600） |
 
 配置目录：Windows 为 `%USERPROFILE%\.noldoj-cli\`，Linux / macOS / Termux 为 `$HOME/.noldoj-cli/`。
 
-主密钥在首次启动时由系统密码学随机源生成（16 字节），存入：
+主密钥在首次启动时由系统密码学随机源生成（32 字节），存入：
 
 | 平台 | 系统凭据库 |
 | --- | --- |
