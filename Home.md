@@ -1,0 +1,46 @@
+# NoldOJ CLI Wiki
+
+`noldoj-cli` 是 NoldOJ 评测平台的跨平台命令行客户端。它把平台的主要功能封装成子命令，并提供类似 `gh api` 的通用请求能力。
+
+- 站点：<https://nojc.dxxj.de5.net>
+- 源码：<https://github.com/dxxjudges/noldoj-cli>
+- 发布：<https://github.com/dxxjudges/noldoj-cli/releases>
+
+## 特性
+
+- **覆盖全站功能**：认证、题目与测试点、提交、比赛、考试、题单、讨论、私信等 28 个分组、200+ 子命令。
+- **任意接口请求**：`noldoj api` 支持自定义方法、查询参数、类型化字段、请求头和原始请求体。
+- **真正的跨平台**：Windows 使用系统 WinHTTP，Linux 与 Android Termux 使用 libcurl。
+- **脚本友好**：默认输出结构化 JSON，支持 `--raw`、`--output` 与标准输入输出组合。
+- **大文件友好**：测试数据 ZIP 采用分段流式上传，最大 200 MB 也不整包读入内存。
+
+## 快速开始
+
+```bash
+# 添加站点（私人令牌）
+noldoj site add --name main --url https://oj.example.com --token "<PAT>"
+noldoj site use --name main
+
+# 验证凭据
+noldoj auth tokeninfo
+
+# 浏览题目并提交
+noldoj problem list --page 1 --limit 20
+noldoj submission create --problem-id 1001 --language cpp --source-file main.cpp --watch
+
+# 直接请求任意接口
+noldoj api -X GET /problems -f page=1
+```
+
+## 文档导航
+
+| 页面 | 内容 |
+| --- | --- |
+| [Getting-Started](Getting-Started) | 获取可执行文件、配置站点、第一条命令 |
+| [Command-Reference](Command-Reference) | 全局选项与全部命令分组 |
+| [API-Requests](API-Requests) | `noldoj api` 的方法、字段与请求体规则 |
+| [Authentication](Authentication) | 私人令牌、站点切换与凭据存储 |
+| [Platform-Support](Platform-Support) | 各平台构建方式与依赖 |
+| [Troubleshooting](Troubleshooting) | 常见错误与排查方法 |
+
+在线手册：<https://nojc.dxxj.de5.net/cmdline.html>
