@@ -2,9 +2,20 @@
 
 `noldoj-cli` 是 NoldOJ 评测平台的跨平台命令行客户端。它把平台的主要功能封装成子命令，并提供类似 `gh api` 的通用请求能力。
 
-- 站点：<https://nojc.dxxj.de5.net>
+> CLI 本身不包含题目或数据，也不内置任何服务器地址：必须先用 `noldoj site add` 配置一个可访问的 NoldOJ 站点与私人令牌，否则命令无法工作。
+
+- 站点：<https://nojc.dxxj.de5.net>（文档站，不是 OJ 站点）
 - 源码：<https://github.com/dxxjudges/noldoj-cli>
 - 发布：<https://github.com/dxxjudges/noldoj-cli/releases>
+
+## 凭据存放位置
+
+| 文件 | 内容 |
+| --- | --- |
+| `config.json` | 站点地址、默认站点、默认语言 |
+| `credentials.json` | 各站点的私人令牌（明文） |
+
+配置目录：Linux / macOS / Termux 为 `~/.noldoj-cli/`，Windows 为 `%USERPROFILE%\.noldoj-cli\`；用 `noldoj config path` 可查看实际路径。令牌不会上传到任何地方，不要提交到版本库或分享。临时使用可用 `--access-token` 覆盖而不落盘。
 
 ## 特性
 
