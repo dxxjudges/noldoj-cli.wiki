@@ -10,7 +10,7 @@
 
 - **覆盖全站功能**：认证、题目与测试点、提交、比赛、考试、题单、讨论、私信等 28 个分组、200+ 子命令。
 - **任意接口请求**：`noldoj api` 支持自定义方法、查询参数、类型化字段、请求头和原始请求体。
-- **真正的跨平台**：Windows 使用系统 WinHTTP，Linux 与 Android Termux 使用 libcurl。
+- **真正的跨平台**：Windows 使用系统 WinHTTP，Linux、macOS 与 Android Termux 使用 libcurl，发布时统一构建。
 - **脚本友好**：默认输出结构化 JSON，支持 `--raw`、`--output` 与标准输入输出组合。
 - **大文件友好**：测试数据 ZIP 采用分段流式上传，最大 200 MB 也不整包读入内存。
 
