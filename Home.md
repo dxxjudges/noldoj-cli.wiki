@@ -13,9 +13,10 @@
 | 文件 | 内容 |
 | --- | --- |
 | `config.json` | 站点地址、默认站点、默认语言 |
-| `credentials.json` | 各站点的私人令牌（明文） |
+| `credentials.json` | 各站点的私人令牌（AES-128-CTR + HMAC-SHA256 加密信封） |
+| `master.key` | 仅在系统凭据库不可用时出现，保存 128 位主密钥（0600） |
 
-配置目录：Linux / macOS / Termux 为 `~/.noldoj-cli/`，Windows 为 `%USERPROFILE%\.noldoj-cli\`；用 `noldoj config path` 可查看实际路径。令牌不会上传到任何地方，不要提交到版本库或分享。临时使用可用 `--access-token` 覆盖而不落盘。
+主密钥由首次启动时生成，默认存入系统凭据库（Windows 凭据管理器 / macOS 钥匙串 / Linux Secret Service）。配置目录：Linux / macOS / Termux 为 `~/.noldoj-cli/`，Windows 为 `%USERPROFILE%\.noldoj-cli\`；用 `noldoj config path` 可查看实际路径。令牌不会上传到任何地方，临时使用可用 `--access-token` 覆盖而不落盘。
 
 ## 特性
 

@@ -58,14 +58,32 @@ noldoj site show
 
 ## 凭据存储
 
-凭证保存在配置目录的 `credentials.json` 中：
+令牌不落盘明文：`credentials.json` 是加密信封，使用 AES-128-CTR + HMAC-SHA256。
 
-| 平台 | 位置 |
+| 内容 | 位置 |
 | --- | --- |
-| Windows | `%USERPROFILE%\.noldoj-cli\credentials.json` |
-| Linux / Termux | `$HOME/.noldoj-cli/credentials.json` |
+| 站点地址、默认站点 | `<配置目录>/config.json` |
+| 加密后的私人令牌 | `<配置目录>/credentials.json` |
+| 主密钥（128 位） | 系统凭据库；不可用时回退为 `<配置目录>/master.key`（0600） |
 
-使用 `noldoj config path` 查看实际路径。该文件包含明文令牌，请勿提交到版本库或分享。
+配置目录：Windows 为 `%USERPROFILE%\.noldoj-cli\`，Linux / macOS / Termux 为 `$HOME/.noldoj-cli/`。
+
+主密钥在首次启动时由系统密码学随机源生成（16 字节），存入：
+
+| 平台 | 系统凭据库 |
+| --- | --- |
+| Windows | 凭据管理器，目标名 `noldoj-cli/master-key` |
+| macOS | 钥匙串（`security` 命令，服务名 `noldoj-cli`） |
+| Linux | Secret Service（`secret-tool`，需安装 libsecret 工具） |
+| Termux / 无桌面环境 | 自动回退到 `master.key` 文件 |
+
+`noldoj config path` 会显示实际使用的位置。
+
+注意：
+
+- 旧版本遗留的明文 `credentials.json` 会在首次读取后自动迁移为加密存储。
+- 主密钥丢失（如重装系统、清空凭据库）后无法解密旧文件，需要重新执行 `site add ... --token` 写入令牌。
+- 删除 `master.key` 或凭据库条目等同于销毁本地令牌副本，服务端仍有效，可用原令牌重新配置。
 
 ## 常见认证错误
 
