@@ -14,6 +14,22 @@
 | macOS | arm64 | libcurl（系统） | 发布构建 |
 | Android Termux | arm64 | libcurl | Termux 内源码编译 |
 
+## 最低系统要求
+
+依据为发布产物的二进制元数据：PE 子系统版本与导入表、`readelf -V` 符号版本、Mach-O `LC_BUILD_VERSION`。
+
+| 平台 | 架构 | 最低系统 | 运行时依赖 |
+| --- | --- | --- | --- |
+| Windows | x64 / x86 | Windows Vista（建议 Windows 7 SP1+） | 仅系统 DLL：msvcrt、winhttp、bcrypt、advapi32、shell32；不需要 VC 运行库 |
+| Windows | arm64 | Windows 10 1709+ | 系统 UCRT（`api-ms-win-crt-*`） |
+| Linux | x64 / arm64 | glibc ≥ 2.38（Ubuntu 23.10+/24.04+、Debian 13、Fedora 39+） | `libcurl.so.4`、`libstdc++.so.6`（GLIBCXX 3.4.32）、`libgcc_s.so.1` |
+| Linux | x86 | glibc ≥ 2.34（Debian 12、Ubuntu 22.04+） | 同上（GLIBCXX 3.4.29） |
+| macOS | x64 / arm64 | macOS 11 Big Sur | 系统 `libcurl.4.dylib`、`libc++.1.dylib`、`libSystem` |
+| Android (Termux) | arm64 | Termux 支持的 Android 7+ | `libcurl`（`pkg install libcurl`） |
+| npm 安装 | 以上全部 | Node.js ≥ 18 | 包内已内置各平台二进制，安装后无需联网 |
+
+macOS 产物以 `-DCMAKE_OSX_DEPLOYMENT_TARGET=11.0` 构建；Linux 的 glibc 下限由 CI 构建镜像决定，需要更老的发行版请从源码编译。
+
 ## 依赖
 
 | 平台 | 依赖 |
