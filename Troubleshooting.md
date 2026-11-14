@@ -47,7 +47,7 @@ noldoj --config-dir ./tmpcfg site show
 | --- | --- |
 | Linux 上的 `Could NOT find CURL` | 安装开发包：`sudo apt-get install libcurl4-openssl-dev pkg-config` |
 | Termux 上的 `Could NOT find CURL` | `pkg install libcurl pkg-config`，并传 `-DCMAKE_PREFIX_PATH="$PREFIX"` |
-| 使用旧缓存导致平台源码不匹配 | 重新配置：`cmake -S main -B build --fresh` |
+| 使用旧缓存导致平台源码不匹配 | 重新配置：`cmake -S . -B build --fresh` |
 | Windows 缺少 `winhttp` 链接 | 确认使用 MSVC 或 MinGW-w64，不要使用非 Windows 工具链 |
 
 ## 输出与脚本

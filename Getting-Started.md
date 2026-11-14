@@ -25,7 +25,7 @@ Windows 上将 exe 放到任意目录并加入 `PATH` 即可。
 git clone https://github.com/dxxjudges/noldoj-cli.git
 cd noldoj-cli
 
-cmake -S main -B build -G Ninja
+cmake -S . -B build -G Ninja
 cmake --build build
 ```
 

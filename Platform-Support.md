@@ -30,7 +30,7 @@ Windows 使用系统自带的 WinHTTP，无需额外安装网络库。
 ### Windows（MSVC）
 
 ```powershell
-cmake -S main -B build -G "Visual Studio 17 2022" -A x64
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64
 cmake --build build --config Release
 ```
 
@@ -40,7 +40,7 @@ arm64 使用 `-A ARM64`。
 
 ```bash
 # x64
-cmake -S main -B build-win64 -G Ninja \
+cmake -S . -B build-win64 -G Ninja \
   -DCMAKE_C_COMPILER=x86_64-w64-mingw32-gcc \
   -DCMAKE_CXX_COMPILER=x86_64-w64-mingw32-g++ \
   -DCMAKE_SYSTEM_NAME=Windows \
@@ -48,7 +48,7 @@ cmake -S main -B build-win64 -G Ninja \
 cmake --build build-win64
 
 # x86
-cmake -S main -B build-win32 -G Ninja \
+cmake -S . -B build-win32 -G Ninja \
   -DCMAKE_C_COMPILER=i686-w64-mingw32-gcc \
   -DCMAKE_CXX_COMPILER=i686-w64-mingw32-g++ \
   -DCMAKE_SYSTEM_NAME=Windows \
@@ -60,7 +60,7 @@ cmake --build build-win32
 
 ```bash
 sudo apt-get install -y build-essential cmake ninja-build libcurl4-openssl-dev pkg-config
-cmake -S main -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ```
 
@@ -68,13 +68,13 @@ cmake --build build
 
 ```bash
 # aarch64
-cmake -S main -B build-arm64 -G Ninja \
+cmake -S . -B build-arm64 -G Ninja \
   -DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc \
   -DCMAKE_CXX_COMPILER=aarch64-linux-gnu-g++ \
   -DCMAKE_SYSTEM_NAME=Linux
 
 # i686
-cmake -S main -B build-x86 -G Ninja \
+cmake -S . -B build-x86 -G Ninja \
   -DCMAKE_C_COMPILER=i686-linux-gnu-gcc \
   -DCMAKE_CXX_COMPILER=i686-linux-gnu-g++ \
   -DCMAKE_SYSTEM_NAME=Linux
@@ -86,22 +86,22 @@ cmake -S main -B build-x86 -G Ninja \
 
 ```bash
 xcode-select --install
-cmake -S main -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 
 # 指定架构
-cmake -S main -B build-arm64 -G Ninja -DCMAKE_OSX_ARCHITECTURES=arm64
-cmake -S main -B build-x64 -G Ninja -DCMAKE_OSX_ARCHITECTURES=x86_64
+cmake -S . -B build-arm64 -G Ninja -DCMAKE_OSX_ARCHITECTURES=arm64
+cmake -S . -B build-x64 -G Ninja -DCMAKE_OSX_ARCHITECTURES=x86_64
 
 # 使用 Homebrew 的 curl（可选）
-cmake -S main -B build -G Ninja -DCMAKE_PREFIX_PATH=$(brew --prefix curl)
+cmake -S . -B build -G Ninja -DCMAKE_PREFIX_PATH=$(brew --prefix curl)
 ```
 
 ### Android Termux（arm64）
 
 ```bash
 pkg install clang cmake ninja libcurl pkg-config
-cmake -S main -B build -G Ninja -DCMAKE_PREFIX_PATH="$PREFIX"
+cmake -S . -B build -G Ninja -DCMAKE_PREFIX_PATH="$PREFIX"
 cmake --build build
 ```
 
