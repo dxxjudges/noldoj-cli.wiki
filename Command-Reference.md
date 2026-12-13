@@ -16,8 +16,9 @@ noldoj api <路径> [选项]
 | `--site <name\|url>` | 选择站点，缺省使用配置中的 `default_site` |
 | `--access-token <token>` | 本次调用临时覆盖私人令牌，不写入本地 |
 | `--config-dir <path>` | 覆盖配置目录 |
-| `--body-json <json>` | 直接指定请求体 JSON，可与字段选项合并 |
-| `--body-json-file <file>` | 从文件读取请求体 JSON |
+| `--input <JSON\|文件\|->` | 统一请求体入口：JSON 字符串、文件路径或标准输入 |
+| `--body-json <json>` | 等价于 `--input <json>`（旧写法） |
+| `--body-json-file <file>` | 等价于 `--input <file>`（旧写法） |
 | `-o, --output <path>` | 输出或下载到文件，`-` 表示标准输出 |
 | `--raw` | 紧凑 JSON 输出 |
 | `--verbose` | 打印请求与响应摘要 |
