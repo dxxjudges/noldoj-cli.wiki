@@ -215,8 +215,8 @@ noldoj api <路径> [选项]
 ### problemset
 
 - `list` / `mine` / `get` 题单列表
-- `create` / `update` / `delete` 题单管理
-- `set-problems` 覆盖式设置题目列表
+- `create` / `update` / `delete` 题单管理（题目列表用 `--problem-ids 1,2,3`）
+- `set-problems` 覆盖式设置题目列表（`--problem-ids` 必填）
 - `progress` / `mark-progress` 解题进度
 - `visibility-get` / `visibility-set` 可见性
 
